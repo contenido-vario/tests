@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrusel de estudio</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; padding: 0 1rem; }
+    .tarjeta { border: 1px solid #ccc; border-radius: 8px; padding: 1.25rem; margin-top: 1rem; }
+    .tema { font-size: 0.85rem; color: #555; text-transform: uppercase; letter-spacing: 0.04em; }
+    .opciones { display: grid; gap: 0.5rem; margin: 1rem 0; }
+    button.opcion { text-align: left; padding: 0.65rem 0.9rem; cursor: pointer; border: 1px solid #bbb; border-radius: 6px; background: #fff; }
+    button.opcion.correcta { border-color: #15803d; background: #dcfce7; }
+    button.opcion.incorrecta { border-color: #b91c1c; background: #fee2e2; }
+    .controles { display: flex; justify-content: space-between; align-items: center; margin-top: 1rem; }
+    .feedback { margin-top: 0.75rem; font-weight: 600; }
+    #btnBarajar {margin-left: 3em;}
+  </style>
+</head>
+<body>
+  <h1>Repaso tipo test</h1>
+
+  <p>
+    <label for="filtroTema">Tema:</label>
+    <select id="filtroTema">
+      <option value="__ALL__">Todos los temas</option>
+    </select>
+  </p>
+  <p>
+    <button id="btnBarajar" type="button">
+      Barajar preguntas
+    </button>
+  </p>
+  <div id="app">Cargando preguntas...</div>
+
+  <script src="app.js"></script>
+</body>
+</html>

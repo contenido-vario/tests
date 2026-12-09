@@ -1,0 +1,522 @@
+[
+  {
+    "id": 1,
+    "tema": "UF04 - Cláusulas de SELECT",
+    "pregunta": "¿Qué cláusula filtra las filas como resultado de aplicar GROUP BY?",
+    "opcionA": "WHERE",
+    "opcionB": "ORDER BY",
+    "opcionC": "HAVING",
+    "opcionD": "PARTITION BY",
+    "correcta": "C"
+  },
+  {
+    "id": 2,
+    "tema": "UF03 - Modificación de tablas, restricciones",
+    "pregunta": "¿Cuál es la diferencia principal entre usar DROP TABLE y TRUNCATE TABLE en MySQL?",
+    "opcionA": "DROP elimina solo los datos pero mantiene la estructura; TRUNCATE borra la tabla completa.",
+    "opcionB": "DROP elimina la estructura y los datos de la tabla; TRUNCATE vacía los datos pero mantiene la estructura y reinicia los contadores AUTO_INCREMENT.",
+    "opcionC": "Ambos comandos son iguales, solo que TRUNCATE es más lento porque borra fila por fila.",
+    "opcionD": "TRUNCATE permite usar la cláusula WHERE para borrar registros específicos; DROP no lo permite.",
+    "correcta": "B"
+  },
+  {
+    "id": 3,
+    "tema": "UF03 - Creación de tablas...",
+    "pregunta": "Al crear una Clave Foránea (FOREIGN KEY), ¿qué efecto tiene la opción \"ON DELETE CASCADE\"?",
+    "opcionA": "Impide que se pueda eliminar el registro padre si tiene hijos relacionados, mostrando un error.",
+    "opcionB": "Crea una copia de seguridad de los registros eliminados en una tabla de auditoría antes de borrarlos.",
+    "opcionC": "Asigna el valor NULL a la columna de la clave foránea en los registros hijos cuando se elimina el padre.",
+    "opcionD": "Elimina automáticamente los registros hijos de la tabla relacionada cuando se elimina el registro padre correspondiente.",
+    "correcta": "D"
+  },
+  {
+    "id": 4,
+    "tema": "UF03 - Modificación de tablas, restricciones",
+    "pregunta": "Tenemos dos tablas relacionadas: clientes y pedidos. La tabla pedidos contiene una clave foránea que referencia a clientes(id_cliente).\n\nSi queremos que al eliminar un cliente se eliminen automáticamente todos sus pedidos relacionados, ¿qué definición debemos utilizar en la clave foránea?",
+    "opcionA": "ON DELETE RESTRICT",
+    "opcionB": "ON DELETE CASCADE",
+    "opcionC": "ON DELETE SET DEFAULT",
+    "opcionD": "ON DELETE NO ACTION",
+    "correcta": "B"
+  },
+  {
+    "id": 5,
+    "tema": "UF03 - Triggers",
+    "pregunta": "Tenemos un trigger asociado a una tabla llamada empleados que se ejecuta cuando se elimina un registro. Queremos guardar el nombre del empleado eliminado en una tabla de auditoría.\n\n¿Qué referencia debemos utilizar para recuperar el nombre del empleado antes de eliminarlo?",
+    "opcionA": "NEW.nombre",
+    "opcionB": "OLD.nombre",
+    "opcionC": "CURRENT.nombre",
+    "opcionD": "INSERT.nombre",
+    "correcta": "B"
+  },
+  {
+    "id": 6,
+    "tema": "UF04 - JOINS",
+    "pregunta": "Tenemos dos tablas: tarjetas y consumos_tarjeta. Queremos mostrar todas las tarjetas, incluso aquellas que nunca han realizado consumos.\n\n¿Qué tipo de JOIN debemos utilizar y qué valor aparecerá en las columnas de consumos cuando no exista ninguna coincidencia?",
+    "opcionA": "INNER JOIN; aparecerán valores NULL.",
+    "opcionB": "LEFT JOIN; aparecerán valores NULL.",
+    "opcionC": "RIGHT JOIN; aparecerán valores cero.",
+    "opcionD": "CROSS JOIN; aparecerán valores NULL.",
+    "correcta": "B"
+  },
+  {
+    "id": 7,
+    "tema": "UF04 - Agrupación (GROUP BY ... HAVING)",
+    "pregunta": "Queremos mostrar las categorías de productos cuyo precio medio sea superior a 100 euros y que tengan más de 10 productos.\n\n¿Cuál de las siguientes consultas SQL cumple correctamente ambas condiciones?",
+    "opcionA": "SELECT categoria, AVG(precio)\nFROM productos\nWHERE AVG(precio) > 100\nGROUP BY categoria\nHAVING COUNT(*) > 10;",
+    "opcionB": "SELECT categoria, AVG(precio)\nFROM productos\nGROUP BY categoria\nHAVING AVG(precio) > 100\nAND COUNT(*) > 10;",
+    "opcionC": "SELECT categoria, AVG(precio)\nFROM productos\nHAVING AVG(precio) > 100\nWHERE COUNT(*) > 10;",
+    "opcionD": "SELECT categoria, AVG(precio)\nFROM productos\nGROUP BY categoria\nWHERE AVG(precio) > 100\nAND COUNT(*) > 10;",
+    "correcta": "B"
+  },
+  {
+    "id": 8,
+    "tema": "UF04 - UNION | INTERSECCIÓN | EXCEPCIÓN",
+    "pregunta": "Tenemos dos consultas SELECT que devuelven información de clientes. Queremos combinar ambos resultados conservando también los registros duplicados.\n\n¿Qué operador debemos utilizar?",
+    "opcionA": "UNION",
+    "opcionB": "INTERSECT",
+    "opcionC": "EXCEPT",
+    "opcionD": "UNION ALL",
+    "correcta": "D"
+  },
+  {
+    "id": 9,
+    "tema": "UF04 - Subconsultas",
+    "pregunta": "Tenemos una tabla empleados con las columnas nombre, sueldo y fk_departamento.\n\nQueremos obtener los empleados cuyo sueldo sea superior al sueldo medio de su propio departamento.\n\n¿Qué condición debe incluir la subconsulta para conseguir este resultado?",
+    "opcionA": "Comparar el sueldo con el promedio global de todos los empleados.",
+    "opcionB": "Utilizar GROUP BY nombre dentro de la consulta principal.",
+    "opcionC": "Comparar e2.fk_departamento = e1.fk_departamento dentro de la subconsulta.",
+    "opcionD": "Utilizar ORDER BY sueldo DESC dentro de la subconsulta.",
+    "correcta": "C"
+  },
+  {
+    "id": 10,
+    "tema": "UF05 - Estructuras y cursores",
+    "pregunta": "Estamos utilizando un cursor en un procedimiento almacenado para recorrer los registros de una consulta. Queremos detectar cuándo el cursor ha llegado al final y no existen más registros que recuperar.\n\n¿Qué controlador de error debemos utilizar?",
+    "opcionA": "DECLARE EXIT HANDLER FOR 1062",
+    "opcionB": "DECLARE CONTINUE HANDLER FOR NOT FOUND",
+    "opcionC": "DECLARE EXIT HANDLER FOR SQLWARNING",
+    "opcionD": "DECLARE CONTINUE HANDLER FOR 1048",
+    "correcta": "B"
+  },
+  {
+    "id": 11,
+    "tema": "UF05 - Funciones UDF y Stored Procedures",
+    "pregunta": "En MySQL tenemos que desarrollar una operación que calcule el importe total de una factura y otra operación que inserte registros en una tabla y gestione una transacción.\n\n¿Cuál de las siguientes afirmaciones describe correctamente la diferencia entre una función UDF y un procedimiento almacenado?",
+    "opcionA": "Una función UDF puede gestionar transacciones, pero un procedimiento almacenado no.",
+    "opcionB": "Ambos deben devolver obligatoriamente un único valor mediante RETURN.",
+    "opcionC": "Una función UDF debe devolver un valor y no puede realizar operaciones de escritura como INSERT, UPDATE o DELETE; un procedimiento almacenado sí puede gestionar transacciones.",
+    "opcionD": "Un procedimiento almacenado solamente puede recibir parámetros IN.",
+    "correcta": "C"
+  },
+  {
+    "id": 12,
+    "tema": "UF03 - Creación de tablas...",
+    "pregunta": "¿Qué ocurre si intentamos eliminar un registro de una tabla \"Padre\" cuando la Clave Foránea se definió con la opción ON DELETE RESTRICT?",
+    "opcionA": "La operación se bloquea y MySQL devuelve un error impidiendo el borrado para proteger la integridad de los datos.",
+    "opcionB": "MySQL elimina automáticamente el registro padre y pone en NULL los campos de la tabla hija.",
+    "opcionC": "MySQL elimina el registro padre y también borra en cascada todos los registros hijos asociados.",
+    "opcionD": "La operación se realiza con éxito, pero deja los registros huérfanos en la tabla hija sin ninguna advertencia.",
+    "correcta": "A"
+  },
+  {
+    "id": 13,
+    "tema": "UF03 - INSERT | SELECT | UPDATE | DELETE (Crud)",
+    "pregunta": "Según las \"Reglas de oro para trabajar con la cláusula WHERE en entornos de producción\", ¿cuál es el primer paso fundamental que se debe realizar antes de ejecutar una sentencia UPDATE o DELETE?",
+    "opcionA": "Desactivar inmediatamente el modo seguro ejecutando SET SQL_SAFE_UPDATES = 0 para evitar el Error",
+    "opcionB": "Crear un Trigger de auditoría tipo BEFORE UPDATE/DELETE que valide automáticamente la condición WHERE antes de permitir la operación.",
+    "opcionC": "Realizar un backup completo de la tabla afectada mediante mysqldump para garantizar que los datos puedan restaurarse si algo sale mal.",
+    "opcionD": "Ejecutar primero una consulta SELECT con la misma condición WHERE para verificar qué filas se verán afectadas antes de proceder.",
+    "correcta": "D"
+  },
+  {
+    "id": 14,
+    "tema": "UF03 - Creación de tablas...",
+    "pregunta": "Pregunta 1: ¿Qué característica cumple una clave primaria (PRIMARY KEY) en una tabla de MySQL?",
+    "opcionA": "A) Identifica de forma única cada fila y no admite valores nulos (NULL).",
+    "opcionB": "B) Permite guardar varios registros idénticos siempre que estén en distintas páginas de disco.",
+    "opcionC": "C) Obliga a que todas las columnas de la tabla tengan el tipo VARCHAR.",
+    "opcionD": "D) Copia automáticamente los datos de otra tabla cada vez que se inserta una fila.",
+    "correcta": "A"
+  },
+  {
+    "id": 15,
+    "tema": "UF03 - INSERT | SELECT | UPDATE | DELETE (Crud)",
+    "pregunta": "Pregunta 2: ¿Qué sentencia SQL de CRUD se utiliza para añadir nuevas filas de datos a una tabla existente en MySQL?",
+    "opcionA": "A) INSERT INTO",
+    "opcionB": "B) SELECT",
+    "opcionC": "C) ALTER TABLE",
+    "opcionD": "D) DROP TABLE",
+    "correcta": "A"
+  },
+  {
+    "id": 16,
+    "tema": "UF04 - Cláusulas de SELECT",
+    "pregunta": "Pregunta 3: ¿Qué cláusula de una consulta SELECT en MySQL se utiliza para filtrar las filas que cumplen una condición?",
+    "opcionA": "A) WHERE",
+    "opcionB": "B) INTO",
+    "opcionC": "C) VALUES",
+    "opcionD": "D) SET",
+    "correcta": "A"
+  },
+  {
+    "id": 17,
+    "tema": "UF04 - JOINS",
+    "pregunta": "Pregunta 4: ¿Qué tipo de combinación (JOIN) devuelve las filas que tienen valores coincidentes en ambas tablas relacionadas?",
+    "opcionA": "A) INNER JOIN",
+    "opcionB": "B) CROSS APPLY",
+    "opcionC": "C) NATURAL DROP",
+    "opcionD": "D) FULL MERGE",
+    "correcta": "A"
+  },
+  {
+    "id": 18,
+    "tema": "UF04 - VISTAS",
+    "pregunta": "Pregunta 5: ¿Qué sentencia SQL se emplea en MySQL para crear una nueva vista?",
+    "opcionA": "A) CREATE VIEW",
+    "opcionB": "B) MAKE TABLE",
+    "opcionC": "C) ADD INDEX",
+    "opcionD": "D) OPEN CURSOR",
+    "correcta": "A"
+  },
+  {
+    "id": 19,
+    "tema": "UF04 - Agrupación (GROUP BY ... HAVING)",
+    "pregunta": "Pregunta 6: ¿Qué cláusula permite filtrar los grupos creados por GROUP BY después de calcular funciones como COUNT() o AVG()?",
+    "opcionA": "A) HAVING",
+    "opcionB": "B) LIMIT",
+    "opcionC": "C) DISTINCT",
+    "opcionD": "D) OFFSET",
+    "correcta": "A"
+  },
+  {
+    "id": 20,
+    "tema": "UF05 - Funciones UDF y Stored Procedures",
+    "pregunta": "Pregunta 7: ¿Con qué sentencia se ejecuta un procedimiento almacenado (STORED PROCEDURE) en MySQL?",
+    "opcionA": "A) CALL",
+    "opcionB": "B) DROP INDEX",
+    "opcionC": "C) RENAME VIEW",
+    "opcionD": "D) TRUNCATE TABLE",
+    "correcta": "A"
+  },
+  {
+    "id": 21,
+    "tema": "UF05 - Estructuras y cursores",
+    "pregunta": "Pregunta 8: ¿Para qué se utiliza principalmente un cursor (CURSOR) dentro de un bloque o procedimiento en MySQL?",
+    "opcionA": "A) Para recorrer y procesar las filas del resultado de una consulta una por una.",
+    "opcionB": "B) Para cambiar automáticamente el idioma de los mensajes del servidor.",
+    "opcionC": "C) Para borrar toda la base de datos al cerrar la sesión.",
+    "opcionD": "D) Para reemplazar la cláusula PRIMARY KEY en todas las tablas.",
+    "correcta": "A"
+  },
+  {
+    "id": 22,
+    "tema": "UF03 - Modificación de tablas, restricciones",
+    "pregunta": "Quina d'aquestes és una diferència entre DROP o TRUNCATE",
+    "opcionA": "No permeten clàusula WHERE",
+    "opcionB": "No es poden desfer (deixant de banda back-ups)",
+    "opcionC": "No activen triggers",
+    "opcionD": "L'auto-increment es reinicia a 1",
+    "correcta": "D"
+  },
+  {
+    "id": 23,
+    "tema": "UF03 - INSERT | SELECT | UPDATE | DELETE (Crud)",
+    "pregunta": "Què signifiquen les sigles CRUD",
+    "opcionA": "Create/Read/Update/Delete",
+    "opcionB": "Can/Replace/Underscore/Define",
+    "opcionC": "Call/Read/Update/Discover",
+    "opcionD": "Cast/Row/Uniform/Detroit",
+    "correcta": "A"
+  },
+  {
+    "id": 24,
+    "tema": "UF05 - Estructuras y cursores",
+    "pregunta": "Que permeten les estructures IF...ELSEIF...ELSE?",
+    "opcionA": "Permeten condicionar l'execució d'un o varis blocs d'instruccions en cumpliment d'una o vàries condicions.",
+    "opcionB": "Permeten executar repetidament una sèrie d'instruccions fins que una expressió declarada en l'UNTIL sigui verdadera.",
+    "opcionC": "Permeten crear, llegir, actualitzar i eliminar dades de la base de dades.",
+    "opcionD": "Permeten el processament individual de les files que torna el motor de base de dades com a producte d'una consulta.",
+    "correcta": "A"
+  },
+  {
+    "id": 25,
+    "tema": "UF05 - Funciones UDF y Stored Procedures",
+    "pregunta": "Quina d'aquestes frases sobre els Stored Procedure és falsa?",
+    "opcionA": "Només poden tenir un sol valor d'entrada que ha de ser un número declarat amb la clàusula INT",
+    "opcionB": "Per invocar un stored procedure s'utilitza la sentència CALL",
+    "opcionC": "Els stored procedures son molt útils per automatitzar tasques comuns",
+    "opcionD": "Són un conjunt d'instruccions SQL que s'emmagatzemen associats a una base de dades",
+    "correcta": "A"
+  },
+  {
+    "id": 26,
+    "tema": "UF04 - Cláusulas de SELECT",
+    "pregunta": "Quin és l'ordre correcte de les clàusules WHERE, FROM, GROUP BY i LIMIT en una consulta amb SELECT?",
+    "opcionA": "WHERE/LIMIT/GROUP BY/FROM",
+    "opcionB": "FROM/WHERE/GROUP BY/LIMIT",
+    "opcionC": "LIMIT/WHERE/GROUP BY/FROM",
+    "opcionD": "GROUP BY/WHERE/LIMIT/FROM",
+    "correcta": "B"
+  },
+  {
+    "id": 27,
+    "tema": "UF04 - JOINS",
+    "pregunta": "En cas que volguem fer un FULL OUTER JOIN amb MySQL?",
+    "opcionA": "MySQL no ho suporta. S'ha de combinar un LEFT JOIN i un RIGHT JOIN amb un UNION",
+    "opcionB": "Es pot fer directament amb MySQL",
+    "opcionC": "Es pot fer amb un LEFT JOIN normal",
+    "opcionD": "Es pot fer amb un NOT INNER JOIN",
+    "correcta": "A"
+  },
+  {
+    "id": 28,
+    "tema": "UF04 - Windows Functions",
+    "pregunta": "Quina d'aquestes no és una windows function de Rànking",
+    "opcionA": "RANK()",
+    "opcionB": "ROW__NUMBER()",
+    "opcionC": "CUME_DIST()",
+    "opcionD": "LEAD()",
+    "correcta": "D"
+  },
+  {
+    "id": 29,
+    "tema": "UF04 - Subconsultas",
+    "pregunta": "Quina d'aquestes frases sobre les subconsultes no és veritat?",
+    "opcionA": "És una consulta dins d'una altra consulta",
+    "opcionB": "Poden apareixer a dins de SELECT, WHERE, HAVING o FROM",
+    "opcionC": "No es poden dividir. Només hi ha un tipus de subconsultes.",
+    "opcionD": "Ajuden a obtenir informació sense necessitat de fer JOIN",
+    "correcta": "C"
+  },
+  {
+    "id": 30,
+    "tema": "UF03 - Creación de tablas...",
+    "pregunta": "¿Qué sucede cuando una clave foránea tiene definida la restricción ON DELETE CASCADE y se elimina el registro referenciado de la tabla padre?",
+    "opcionA": "Se impide la eliminación del registro padre.",
+    "opcionB": "Se eliminan automáticamente los registros relacionados de la tabla hija.",
+    "opcionC": "Las claves foráneas relacionadas adquieren el valor NULL.",
+    "opcionD": "Se elimina la estructura de la tabla hija.",
+    "correcta": "B"
+  },
+  {
+    "id": 31,
+    "tema": "UF03 - Triggers",
+    "pregunta": "¿Qué permite hacer un trigger BEFORE INSERT mediante la instrucción SIGNAL SQLSTATE '45000'?",
+    "opcionA": "Confirmar automáticamente una transacción.",
+    "opcionB": "Modificar registros después de su inserción.",
+    "opcionC": "Eliminar automáticamente los registros duplicados.",
+    "opcionD": "Generar un error personalizado e impedir la inserción si no se cumple una regla de negocio.",
+    "correcta": "D"
+  },
+  {
+    "id": 32,
+    "tema": "UF04 - JOINS",
+    "pregunta": "¿Qué diferencia existe entre INNER JOIN y LEFT JOIN?",
+    "opcionA": "INNER JOIN devuelve todos los registros de ambas tablas.",
+    "opcionB": "LEFT JOIN devuelve únicamente los registros coincidentes.",
+    "opcionC": "INNER JOIN devuelve los registros coincidentes, mientras que LEFT JOIN incluye también los registros sin coincidencia de la tabla izquierda.",
+    "opcionD": "Ambos devuelven siempre los mismos resultados.",
+    "correcta": "C"
+  },
+  {
+    "id": 33,
+    "tema": "UF04 - Agrupación (GROUP BY ... HAVING)",
+    "pregunta": "¿Cuál es la diferencia entre las cláusulas WHERE y HAVING?",
+    "opcionA": "WHERE filtra registros antes de la agrupación y HAVING filtra los grupos resultantes.",
+    "opcionB": "HAVING filtra registros antes de la agrupación y WHERE después.",
+    "opcionC": "Ambas cláusulas tienen exactamente la misma función.",
+    "opcionD": "WHERE agrupa registros y HAVING los ordena.",
+    "correcta": "A"
+  },
+  {
+    "id": 34,
+    "tema": "UF04 - Subconsultas",
+    "pregunta": "¿Qué comprueba el operador EXISTS en una subconsulta?",
+    "opcionA": "Si todos los registros contienen valores diferentes.",
+    "opcionB": "Si la subconsulta devuelve exactamente un registro.",
+    "opcionC": "Si la subconsulta devuelve un valor numérico.",
+    "opcionD": "Si la subconsulta devuelve al menos un registro.",
+    "correcta": "D"
+  },
+  {
+    "id": 35,
+    "tema": "UF04 - Windows Functions",
+    "pregunta": "¿Cuál es la principal diferencia entre una función de agregación con GROUP BY y una función de ventana con OVER()?",
+    "opcionA": "Las funciones de ventana eliminan los registros duplicados.",
+    "opcionB": "GROUP BY agrupa registros en una fila por grupo, mientras que OVER() permite realizar cálculos sin perder las filas individuales.",
+    "opcionC": "OVER() solo permite realizar operaciones de ordenación.",
+    "opcionD": "GROUP BY y OVER() siempre devuelven el mismo número de filas.",
+    "correcta": "B"
+  },
+  {
+    "id": 36,
+    "tema": "UF03 - Creación de tablas...",
+    "pregunta": "En la creación de una tabla (CREATE TABLE), ¿es posible evitar que la ejecución de la sentencia falle si ya existe esa tabla en la base de datos?",
+    "opcionA": "Sí, indicando en la sentencia \"IF EXISTS\".",
+    "opcionB": "Sí, indicando en la sentencia \"OR REPLACE\".",
+    "opcionC": "Sí, indicando en la sentencia \"IF NOT EXISTS\".",
+    "opcionD": "No se puede evitar. Si la tabla ya existe la sentencia fallará siempre.",
+    "correcta": "C"
+  },
+  {
+    "id": 37,
+    "tema": "UF03 - Creación de tablas...",
+    "pregunta": "Un campo que utiliza la opción \"AUTO_INCREMENT\" cumple que:",
+    "opcionA": "El tipo de datos del campo es siempre de tipo texto.",
+    "opcionB": "El tipo de datos del campo sólo puede ser una cadena de caracteres (string).",
+    "opcionC": "El tipo de datos del campo es una fecha o un timestamp.",
+    "opcionD": "El tipo de datos del campo sólo puede ser un entero (INT) y esta opción sirve para indicar que es autonumérico.",
+    "correcta": "D"
+  },
+  {
+    "id": 38,
+    "tema": "UF03 - Creación de tablas...",
+    "pregunta": "¿Qué instrucción SQL se utiliza para crear una tabla nueva?",
+    "opcionA": "CREATE TABLE",
+    "opcionB": "ALTER TABLE",
+    "opcionC": "UPDATE TABLE",
+    "opcionD": "INSERT TABLE",
+    "correcta": "A"
+  },
+  {
+    "id": 39,
+    "tema": "UF03 - Modificación de tablas, restricciones",
+    "pregunta": "¿Qué instrucción permite añadir una nueva columna a una tabla existente?",
+    "opcionA": "INSERT INTO",
+    "opcionB": "ALTER TABLE",
+    "opcionC": "UPDATE",
+    "opcionD": "CREATE DATABASE",
+    "correcta": "B"
+  },
+  {
+    "id": 40,
+    "tema": "UF04 - JOINS",
+    "pregunta": "¿Qué tipo de JOIN devuelve todos los registros de la tabla izquierda y los registros coincidentes de la tabla derecha?",
+    "opcionA": "INNER JOIN",
+    "opcionB": "LEFT JOIN",
+    "opcionC": "CROSS JOIN",
+    "opcionD": "RIGHT JOIN",
+    "correcta": "B"
+  },
+  {
+    "id": 41,
+    "tema": "UF04 - Agrupación (GROUP BY ... HAVING)",
+    "pregunta": "¿Qué cláusula permite filtrar los grupos después de aplicar GROUP BY?",
+    "opcionA": "WHERE",
+    "opcionB": "ORDER BY",
+    "opcionC": "HAVING",
+    "opcionD": "LIMIT",
+    "correcta": "C"
+  },
+  {
+    "id": 42,
+    "tema": "UF04 - Subconsultas",
+    "pregunta": "¿Qué es una subconsulta en SQL?",
+    "opcionA": "Una consulta SQL que se encuentra dentro de otra consulta",
+    "opcionB": "Una tabla que siempre se elimina después de consultar",
+    "opcionC": "Una instrucción para modificar usuarios",
+    "opcionD": "Una función que ordena los registros",
+    "correcta": "A"
+  },
+  {
+    "id": 43,
+    "tema": "UF05 - Estructuras y cursores",
+    "pregunta": "¿Qué instrucción se utiliza para obtener el siguiente registro de un cursor abierto?",
+    "opcionA": "OPEN",
+    "opcionB": "CLOSE",
+    "opcionC": "FETCH",
+    "opcionD": "DECLARE",
+    "correcta": "C"
+  },
+  {
+    "id": 44,
+    "tema": "UF05 - Eventos",
+    "pregunta": "¿Qué variable global de MySQL permite comprobar si el Event Scheduler está activado?",
+    "opcionA": "event_status",
+    "opcionB": "event_scheduler",
+    "opcionC": "scheduler_event",
+    "opcionD": "event_active",
+    "correcta": "B"
+  },
+  {
+    "id": 45,
+    "tema": "UF05 - Funciones UDF y Stored Procedures",
+    "pregunta": "¿Cuál es la principal diferencia entre una función almacenada y un procedimiento almacenado en MySQL?",
+    "opcionA": "Ambos deben ejecutarse mediante CALL.",
+    "opcionB": "Una función devuelve un valor mediante RETURN y puede utilizarse en una expresión SQL, mientras que un procedimiento se invoca mediante CALL.",
+    "opcionC": "Los procedimientos almacenados no admiten parámetros",
+    "opcionD": "Las funciones almacenadas no pueden consultar tablas.",
+    "correcta": "B"
+  },
+  {
+    "id": 46,
+    "tema": "UF04 - JOINS",
+    "pregunta": "En una consulta SELECT en la que se realiza una agrupación mediante GROUP BY, la diferencia entre la cláusula WHERE y la cláusula HAVING es:",
+    "opcionA": "WHERE filtra antes de realizar la agrupación y HAVING filtra después de haber realizado la agrupación.",
+    "opcionB": "WHERE y HAVING filtran antes de realizar la agrupación.",
+    "opcionC": "WHERE y HAVING filtran después de realizar la agrupación.",
+    "opcionD": "WHERE filtra después de realizar la agrupación y HAVING filtra antes de haber realizado la agrupación.",
+    "correcta": "A"
+  },
+  {
+    "id": 47,
+    "tema": "UF05 - Estructuras y cursores",
+    "pregunta": "¿Qué estructura repetitiva garantiza que su bloque de instrucciones se ejecute al menos una vez, independientemente de la condición?",
+    "opcionA": "WHILE",
+    "opcionB": "IF",
+    "opcionC": "REPEAT",
+    "opcionD": "CASE",
+    "correcta": "C"
+  },
+  {
+    "id": 48,
+    "tema": "UF04 - JOINS",
+    "pregunta": "En una consulta se realiza una LEFT JOIN entre 2 tablas: 'A' y 'B', realizando el cruce entre ambas por los campos adecuados (ON A.campo_pk = B.campo_fk). El número de registros que devolverá la consulta es:",
+    "opcionA": "Tantos registros como la tabla B.",
+    "opcionB": "Tantos registros como la suma del número de registros de la tabla A y los de la tabla B.",
+    "opcionC": "Tantos registros como la resta del número de registros de la tabla A y los de la tabla B.",
+    "opcionD": "Tantos registros como la tabla A.",
+    "correcta": "D"
+  },
+  {
+    "id": 49,
+    "tema": "UF04 - UNION | INTERSECCIÓN | EXCEPCIÓN",
+    "pregunta": "Los operadores \"UNION\" y \"UNION ALL\" combinan los resultados de 2 sentencias SELECT. La diferencia entre estos operadores es:",
+    "opcionA": "\"UNION\" devuelve en el resultado filas duplicadas.",
+    "opcionB": "\"UNION ALL\" devuelve en el resultado sin filas duplicadas.",
+    "opcionC": "\"UNION\" y \"UNION ALL\" eliminan filas duplicadas.",
+    "opcionD": "\"UNION\" elimina filas duplicadas y \"UNION ALL\" mantiene las filas duplicadas.",
+    "correcta": "D"
+  },
+  {
+    "id": 50,
+    "tema": "UF04 - Subconsultas",
+    "pregunta": "Una subconsulta puede emplearse:",
+    "opcionA": "En las cláusulas SELECT, FROM, WHERE y HAVING.",
+    "opcionB": "Sólo en la cláusula WHERE.",
+    "opcionC": "En las cláusulas SELECT y WHERE.",
+    "opcionD": "Sólo en la cláusula HAVING.",
+    "correcta": "A"
+  },
+  {
+    "id": 51,
+    "tema": "UF05 - Funciones UDF y Stored Procedures",
+    "pregunta": "Una UDF (User Defined Function - Función Definida por el Usuario) puede:",
+    "opcionA": "Aceptar parámetros de entrada, pero no puede devolver ningún valor de resultado.",
+    "opcionB": "Sólo devolver varios valores de resultado, pero nunca acepta parámetros de entrada.",
+    "opcionC": "Aceptar uno o varios parámetros de entrada y devolver un valor de resultado.",
+    "opcionD": "Aceptar tantos parámetros de entrada y devolver tantos valores de resultados como se quiera.",
+    "correcta": "C"
+  },
+  {
+    "id": 52,
+    "tema": "UF05 - Estructuras y cursores",
+    "pregunta": "Un bucle LOOP suele utilizarse habitualmente:",
+    "opcionA": "Para ejecutar 1 única vez una serie de instrucciones.",
+    "opcionB": "Sin una codición de terminación.",
+    "opcionC": "Para ejecutar repetidamente una serie de instrucciones.",
+    "opcionD": "Para ejecutar 1 instrucción 1 única vez.",
+    "correcta": "C"
+  }
+]
